@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <title>FloraDesk</title>
   </head>
   <body class="bg-gray-100 text-gray-800">
@@ -29,5 +29,33 @@
         </nav>
       </div>
     </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-8">
+      <h1 id="dashboard" class="text-2xl font-bold">Tableau de bord</h1>
+      <section
+        aria-label="Indicateurs clés"
+        class="grid grid-cols-1 sm:grid-cols-3 gap-4"
+      >
+        <div class="bg-white rounded-xl p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Références de plantes</p>
+          <p id="total-plants" class="text-3xl font-bold text-green-700 mt-1">
+            0
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Quantité totale en stock</p>
+          <p id="total-quantity" class="text-3xl font-bold text-green-700 mt-1">
+            0
+          </p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm">
+          <p class="text-sm text-gray-500">Valeur totale du stock</p>
+          <p class="text-3xl font-bold text-green-700 mt-1">
+            <span id="total-value">0</span> DH
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
   </body>
 </html>
