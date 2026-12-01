@@ -1,3 +1,4 @@
+import { deletePlant } from "./main.js";
 
 // Form elements
 const plantForm = document.querySelector("#plant-form");
@@ -12,9 +13,6 @@ const priceInput = document.querySelector("#plant-price");
 const imageInput = document.querySelector("#plant-image");
 
 const formError = document.querySelector("#form-error");
-
-const saveBtn = document.querySelector("#save-btn");
-const cancelBtn = document.querySelector("#cancel-btn");
 
 const formSection = document.querySelector("#form-section");
 
@@ -78,6 +76,11 @@ function createPlantCard(plant) {
     const deleteBtn = creatEl("button", "delete-btn", "Supprimer");
     deleteBtn.type = "button";
 
+    deleteBtn.addEventListener("click", () => {
+        deletePlant(plant.id);
+    });
+
+
     buttons.append(editBtn, deleteBtn);
 
     content.append(
@@ -119,12 +122,12 @@ export function getFormData() {
     };
 }
 
-export function openModalAddNewPlant(){
+export function openModalAddNewPlant() {
     formSection.classList.remove('hidden');
 }
 
 
-export function closeModalAddNewPlant(){
+export function closeModalAddNewPlant() {
     formSection.classList.add('hidden');
 }
 
