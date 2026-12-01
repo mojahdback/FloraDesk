@@ -111,7 +111,10 @@ function searchPlant(text){
     renderPlants(result);
 }
 
+searchInput.addEventListener('input' , (e) => {
+    searchPlant(e.target.value)
 
+})
 
 
 
