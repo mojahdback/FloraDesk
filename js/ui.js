@@ -1,3 +1,23 @@
+
+// Form elements
+const plantForm = document.querySelector("#plant-form");
+
+const plantIdInput = document.querySelector("#plant-id");
+const nameInput = document.querySelector("#plant-name");
+const scientificNameInput = document.querySelector("#plant-scientific-name");
+const categoryInput = document.querySelector("#plant-category");
+const exposureInput = document.querySelector("#plant-exposure");
+const quantityInput = document.querySelector("#plant-quantity");
+const priceInput = document.querySelector("#plant-price");
+const imageInput = document.querySelector("#plant-image");
+
+const formError = document.querySelector("#form-error");
+
+const saveBtn = document.querySelector("#save-btn");
+const cancelBtn = document.querySelector("#cancel-btn");
+
+const formSection = document.querySelector("#form-section");
+
 function creatEl(tag, class_Name, text) {
     const el = document.createElement(tag);
     el.className = class_Name;
@@ -84,6 +104,19 @@ export function renderPlants(plants) {
         const card = createPlantCard(plant);
         listCards.append(card);
     });
+}
+
+export function getFormData() {
+    return {
+        name: nameInput.value,
+        scientificName: scientificNameInput.value,
+        category: categoryInput.value,
+        exposure: exposureInput.value,
+        quantity: quantityInput.value,
+        price: priceInput.value,
+        image: imageInput.value
+
+    };
 }
 
 
