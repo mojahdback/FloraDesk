@@ -133,6 +133,9 @@ function selectCategory(category) {
     renderPlants(result);
 }
 
+categoryFilter.addEventListener('change' , (e) => {
+        selectCategory(e.target.value);
+})
 
 
 
