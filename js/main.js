@@ -82,6 +82,24 @@ function updatePlant(id, updatedData) {
     renderPlants(plants);
 }
 
+modifyBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    let data = {
+        id: document.querySelector("#plant-id").value,
+        name: document.querySelector("#plant-name").value,
+        scientificName: document.querySelector("#plant-scientific-name").value,
+        category: document.querySelector("#plant-category").value,
+        exposure: document.querySelector("#plant-exposure").value,
+        quantity: document.querySelector("#plant-quantity").value,
+        price: document.querySelector("#plant-price").value,
+        image : document.querySelector("#plant-image").value
+
+    }
+    updatePlant(data.id , data) ;
+    renderPlants(plants);
+    closeModalAddNewPlant();
+})
+
 
 
 
