@@ -104,6 +104,8 @@ modifyBtn.addEventListener('click', (e) => {
 
 const searchInput = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
+const sortSelect = document.querySelector('#sort-select');
+
 function searchPlant(text) {
     const result = plants.filter(plant => {
         return plant.name.toLowerCase().includes(text.toLowerCase().trim());
@@ -133,10 +135,38 @@ function selectCategory(category) {
     renderPlants(result);
 }
 
-categoryFilter.addEventListener('change' , (e) => {
-        selectCategory(e.target.value);
+categoryFilter.addEventListener('change', (e) => {
+    selectCategory(e.target.value);
 })
 
 
+function sortPlants(sortType) {
+    let result = [...plants];
+    switch (sortType) {
+        case 'name-asc': result.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case 'name-desc': result.sort((a, b) => b.name.localeCompare(a.name));
+            break;
+        case 'price-asc': result.sort((a, b) => a.price - b.price);
+            break;
+        case 'price-desc': result.sort((a, b) => b.name - a.name);
+            break;
+        case "quantity-asc":
+            result.sort((a, b) => a.quantity - b.quantity);
+            break;
+
+        case "quantity-desc":
+            result.sort((a, b) => b.quantity - a.quantity);
+            break;
+
+    }
+
+    renderPlants(result);
+}
+
+sortSelect.addEventListener('change' , (e) => {
+    sortPlants(e.target.value);
+    
+})
 
 
