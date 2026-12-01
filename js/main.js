@@ -102,6 +102,15 @@ modifyBtn.addEventListener('click', (e) => {
     closeModalAddNewPlant();
 })
 
+const searchInput = document.querySelector('#search-input');
+function searchPlant(text){
+    const result = plants.filter(plant => {
+        return plant.name.toLowerCase().includes(text.toLowerCase().trim());
+    })
+
+    renderPlants(result);
+}
+
 
 
 
