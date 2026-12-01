@@ -1,3 +1,14 @@
+import {
+    renderPlants,
+    openModalAddNewPlant,
+    closeModalAddNewPlant,
+    getFormData
+} from './ui.js';
+let plants = [];
+const btnAddPlant = document.querySelector('#add-plant-btn');
+const saveBtn = document.querySelector("#save-btn");
+const cancelBtn = document.querySelector("#cancel-btn");
+
 async function loadPlants() {
 
     try {
@@ -9,13 +20,30 @@ async function loadPlants() {
 
         const data = await response.json();
 
-        // console.log(data);
-        console.log(data.plants);
+        plants = data.plants;
+        renderPlants(plants);
+        // console.log(data.plants);
 
     } catch (error) {
         console.error(error);
     }
 
 }
+
 loadPlants();
+
+
+btnAddPlant.addEventListener('click', () => {
+    openModalAddNewPlant();
+
+})
+
+
+cancelBtn.addEventListener('click', () => {
+    closeModalAddNewPlant();
+
+})
+
+
+
 
