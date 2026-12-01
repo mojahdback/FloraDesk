@@ -13,6 +13,8 @@ const priceInput = document.querySelector("#plant-price");
 const imageInput = document.querySelector("#plant-image");
 
 const formError = document.querySelector("#form-error");
+const saveBtn = document.querySelector("#save-btn");
+const modifyBtn = document.querySelector('#modify-btn');
 
 const formSection = document.querySelector("#form-section");
 
@@ -80,6 +82,20 @@ function createPlantCard(plant) {
         deletePlant(plant.id);
     });
 
+    editBtn.addEventListener('click', () => {
+        saveBtn.classList.add('hidden');
+        modifyBtn.classList.remove('hidden');
+        plantIdInput.value = plant.id;
+        nameInput.value = plant.name;
+        scientificNameInput.value = plant.scientificName ;
+        categoryInput.value = plant.category ;
+        exposureInput.value = plant.exposure;
+        quantityInput.value = plant.quantity ;
+        priceInput.value = plant.price;
+        imageInput.value = plant.image;
+        openModalAddNewPlant();
+
+    })
 
     buttons.append(editBtn, deleteBtn);
 
