@@ -75,4 +75,15 @@ function createPlantCard(plant) {
 
 }
 
+export function renderPlants(plants) {
+    const listCards = document.querySelector("#plant-list");
+
+    listCards.innerHTML = "";
+
+    plants.forEach(plant => {
+        const card = createPlantCard(plant);
+        listCards.append(card);
+    });
+}
+
 
