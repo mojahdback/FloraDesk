@@ -49,6 +49,11 @@ function addNewPlant() {
     plants.push(getFormData());
 }
 
-
+saveBtn.addEventListener('click',(e) => {
+    e.preventDefault();
+    addNewPlant();
+    renderPlants(plants);
+    closeModalAddNewPlant();
+})
 
 
