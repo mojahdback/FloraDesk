@@ -57,3 +57,11 @@ saveBtn.addEventListener('click',(e) => {
 })
 
 
+
+export function deletePlant(id) {
+    plants = plants.filter(plant => plant.id !== id);
+
+    renderPlants(plants);
+}
+
+
