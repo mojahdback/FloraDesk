@@ -2,7 +2,8 @@ import {
     renderPlants,
     openModalAddNewPlant,
     closeModalAddNewPlant,
-    getFormData
+    getFormData,
+    resetFormModal
 } from './ui.js';
 let plants = [];
 const btnAddPlant = document.querySelector('#add-plant-btn');
@@ -35,6 +36,7 @@ loadPlants();
 
 
 btnAddPlant.addEventListener('click', () => {
+    resetFormModal();
     openModalAddNewPlant();
 
 })

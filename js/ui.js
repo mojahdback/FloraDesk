@@ -148,4 +148,13 @@ export function closeModalAddNewPlant() {
 }
 
 
+export function resetFormModal() {
+    plantForm.reset();
+
+    plantIdInput.value = "";
+
+    saveBtn.classList.remove("hidden");
+    modifyBtn.classList.add("hidden");
+}
+
 
