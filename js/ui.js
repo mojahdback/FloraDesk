@@ -119,4 +119,14 @@ export function getFormData() {
     };
 }
 
+export function openModalAddNewPlant(){
+    formSection.classList.remove('hidden');
+}
+
+
+export function closeModalAddNewPlant(){
+    formSection.classList.add('hidden');
+}
+
+
 
