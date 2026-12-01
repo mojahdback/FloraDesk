@@ -45,5 +45,10 @@ cancelBtn.addEventListener('click', () => {
 })
 
 
+function addNewPlant() {
+    plants.push(getFormData());
+}
+
+
 
 
