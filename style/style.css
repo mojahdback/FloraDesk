@@ -1,0 +1,117 @@
+
+/* Plant Card */
+.plant-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.plant-card:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+/* Image */
+.plant-image {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Card Content */
+.plant-content {
+    padding: 16px;
+}
+
+/* Plant Name */
+.plant-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 5px;
+}
+
+.plant-scientific-name {
+    font-size: 14px;
+    font-style: italic;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+/* Category and Exposure */
+.plant-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.plant-category,
+.plant-exposure {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.plant-category {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.plant-exposure {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+/* Quantity and Price */
+.plant-info {
+    font-size: 14px;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.plant-quantity,
+.plant-price {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Buttons */
+.plant-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+    flex: 1;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: white;
+    transition: background-color 0.2s ease;
+}
+
+.edit-btn {
+    border: 1px solid #16a34a;
+    color: #15803d;
+}
+
+.edit-btn:hover {
+    background-color: #f0fdf4;
+}
+
+.delete-btn {
+    border: 1px solid #ef4444;
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    background-color: #fef2f2;
+}
