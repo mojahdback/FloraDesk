@@ -94,16 +94,17 @@ modifyBtn.addEventListener('click', (e) => {
         exposure: document.querySelector("#plant-exposure").value,
         quantity: document.querySelector("#plant-quantity").value,
         price: document.querySelector("#plant-price").value,
-        image : document.querySelector("#plant-image").value
+        image: document.querySelector("#plant-image").value
 
     }
-    updatePlant(data.id , data) ;
+    updatePlant(data.id, data);
     renderPlants(plants);
     closeModalAddNewPlant();
 })
 
 const searchInput = document.querySelector('#search-input');
-function searchPlant(text){
+const categoryFilter = document.querySelector('#category-filter');
+function searchPlant(text) {
     const result = plants.filter(plant => {
         return plant.name.toLowerCase().includes(text.toLowerCase().trim());
     })
@@ -111,10 +112,28 @@ function searchPlant(text){
     renderPlants(result);
 }
 
-searchInput.addEventListener('input' , (e) => {
+searchInput.addEventListener('input', (e) => {
     searchPlant(e.target.value)
 
 })
+
+function selectCategory(category) {
+    let result;
+    if (category === 'all') {
+        result = plants;
+    }
+    else {
+        result = plants.filter(plant => {
+            return plant.category === category;
+        })
+
+    }
+
+
+    renderPlants(result);
+}
+
+
 
 
 
