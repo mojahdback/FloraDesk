@@ -8,6 +8,7 @@ let plants = [];
 const btnAddPlant = document.querySelector('#add-plant-btn');
 const saveBtn = document.querySelector("#save-btn");
 const cancelBtn = document.querySelector("#cancel-btn");
+const modifyBtn = document.querySelector('#modify-btn');
 
 async function loadPlants() {
 
@@ -49,7 +50,7 @@ function addNewPlant() {
     plants.push(getFormData());
 }
 
-saveBtn.addEventListener('click',(e) => {
+saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
     addNewPlant();
     renderPlants(plants);
@@ -63,5 +64,25 @@ export function deletePlant(id) {
 
     renderPlants(plants);
 }
+
+function updatePlant(id, updatedData) {
+
+    const index = plants.findIndex(plant => plant.id === id);
+
+    if (index === -1) return;
+
+    plants[index].name = updatedData.name;
+    plants[index].scientificName = updatedData.scientificName;
+    plants[index].category = updatedData.category;
+    plants[index].exposure = updatedData.exposure;
+    plants[index].quantity = Number(updatedData.quantity);
+    plants[index].price = Number(updatedData.price);
+    plants[index].image = updatedData.image;
+
+    renderPlants(plants);
+}
+
+
+
 
 
