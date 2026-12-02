@@ -113,7 +113,7 @@ function filters() {
 
     const search = searchInput.value.toLowerCase().trim();
     if (search !== '') {
-        result = plants.filter(plant => {
+        result = result.filter(plant => {
             return plant.name.toLowerCase().includes(search) ||
                 plant.scientificName.toLowerCase().includes(search);
         })
@@ -123,7 +123,7 @@ function filters() {
     const category = categoryFilter.value;
 
     if (category !== 'all') {
-        result = plants.filter(plant => {
+        result = result.filter(plant => {
             return plant.category === category;
         })
 
@@ -138,7 +138,7 @@ function filters() {
             break;
         case 'price-asc': result.sort((a, b) => a.price - b.price);
             break;
-        case 'price-desc': result.sort((a, b) => b.name - a.name);
+        case 'price-desc': result.sort((a, b) => b.price - a.price);
             break;
         case "quantity-asc":
             result.sort((a, b) => a.quantity - b.quantity);
@@ -157,8 +157,18 @@ function filters() {
 
 
 }
+let timer ;
+function debounce(callback , dely){
+    clearTimeout(timer);
 
+    timer = setTimeout(()=> {
+        callback() ;
+    },dely);
 
-searchInput.addEventListener('input', filters);
+}
+
+searchInput.addEventListener('input', () => {
+    debounce(filters , 2000);
+});
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
