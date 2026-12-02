@@ -7,6 +7,8 @@ import {
     closeConfirmDelete,
     confirmId
 } from './ui.js';
+
+import { validatePlant } from './validation.js';
 let plants = [];
 const btnAddPlant = document.querySelector('#add-plant-btn');
 const saveBtn = document.querySelector("#save-btn");
@@ -31,7 +33,6 @@ async function loadPlants() {
 
         plants = data.plants;
         renderPlants(plants);
-        // console.log(data.plants);
 
     } catch (error) {
         console.error(error);
@@ -61,6 +62,9 @@ function addNewPlant() {
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
+    if (!validatePlant(getFormData())){
+        return
+    }
     addNewPlant();
     renderPlants(plants);
     closeModalAddNewPlant();
@@ -112,6 +116,9 @@ modifyBtn.addEventListener('click', (e) => {
         price: document.querySelector("#plant-price").value,
         image: document.querySelector("#plant-image").value
 
+    }
+    if(!validatePlant(data)){
+        return ;
     }
     updatePlant(data.id, data);
     renderPlants(plants);

@@ -136,6 +136,7 @@ export function renderPlants(plants) {
 
 export function getFormData() {
     return {
+        id:`plt-${Date.now()}`,
         name: nameInput.value,
         scientificName: scientificNameInput.value,
         category: categoryInput.value,
