@@ -106,42 +106,31 @@ const searchInput = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
 
-function searchPlant(text) {
-    const result = plants.filter(plant => {
-        return plant.name.toLowerCase().includes(text.toLowerCase().trim());
-    })
 
-    renderPlants(result);
-}
+function filters() {
 
-searchInput.addEventListener('input', (e) => {
-    searchPlant(e.target.value)
+    let result = [...plants];
 
-})
+    const search = searchInput.value.toLowerCase().trim();
+    if (search !== '') {
+        result = plants.filter(plant => {
+            return plant.name.toLowerCase().includes(search) ||
+                plant.scientificName.toLowerCase().includes(search);
+        })
 
-function selectCategory(category) {
-    let result;
-    if (category === 'all') {
-        result = plants;
     }
-    else {
+
+    const category = categoryFilter.value;
+
+    if (category !== 'all') {
         result = plants.filter(plant => {
             return plant.category === category;
         })
 
     }
 
+    const sortType = sortSelect.value;
 
-    renderPlants(result);
-}
-
-categoryFilter.addEventListener('change', (e) => {
-    selectCategory(e.target.value);
-})
-
-
-function sortPlants(sortType) {
-    let result = [...plants];
     switch (sortType) {
         case 'name-asc': result.sort((a, b) => a.name.localeCompare(b.name));
             break;
@@ -158,15 +147,18 @@ function sortPlants(sortType) {
         case "quantity-desc":
             result.sort((a, b) => b.quantity - a.quantity);
             break;
+        default: renderPlants(plants);
+            break;
 
     }
 
+
     renderPlants(result);
+
+
 }
 
-sortSelect.addEventListener('change' , (e) => {
-    sortPlants(e.target.value);
-    
-})
 
-
+searchInput.addEventListener('input', filters);
+categoryFilter.addEventListener('change', filters);
+sortSelect.addEventListener('change', filters);
