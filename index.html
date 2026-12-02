@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="style/style.css" />
     <title>FloraDesk</title>
   </head>
   <body class="bg-gray-100 text-gray-800">
@@ -108,6 +108,7 @@
               id="sort-select"
               class="w-full border border-gray-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
             >
+              <option value="all">Tri par défaut</option>
               <option value="name-asc">Nom (A → Z)</option>
               <option value="name-desc">Nom (Z → A)</option>
               <option value="price-asc">Prix croissant</option>
@@ -241,7 +242,7 @@
             >
               Enregistrer
             </button>
-             <button
+            <button
               id="modify-btn"
               type="submit"
               class="hidden bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-lg"
@@ -263,13 +264,20 @@
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
       ></div>
 
-      <div id="empty-state" class="hidden bg-white rounded-xl p-8 text-center shadow-sm">
+      <div
+        id="empty-state"
+        class="hidden bg-white rounded-xl p-8 text-center shadow-sm"
+      >
         <p class="text-4xl mb-2">🌱</p>
         <p class="font-semibold">Aucune plante trouvée</p>
-        <p class="text-sm text-gray-500 mt-1">Modifiez votre recherche ou ajoutez une nouvelle plante.</p>
+        <p class="text-sm text-gray-500 mt-1">
+          Modifiez votre recherche ou ajoutez une nouvelle plante.
+        </p>
       </div>
     </main>
-     <footer class="text-center text-sm text-gray-500 py-6">FloraDesk – Projet JavaScript</footer>
-     <script type="module" src="js/main.js"></script>
+    <footer class="text-center text-sm text-gray-500 py-6">
+      FloraDesk – Projet JavaScript
+    </footer>
+    <script type="module" src="js/main.js"></script>
   </body>
 </html>
