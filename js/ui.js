@@ -1,8 +1,7 @@
-import { deletePlant } from "./main.js";
+export let confirmId = null ;
 
 // Form elements
 const plantForm = document.querySelector("#plant-form");
-
 const plantIdInput = document.querySelector("#plant-id");
 const nameInput = document.querySelector("#plant-name");
 const scientificNameInput = document.querySelector("#plant-scientific-name");
@@ -17,6 +16,9 @@ const saveBtn = document.querySelector("#save-btn");
 const modifyBtn = document.querySelector('#modify-btn');
 
 const formSection = document.querySelector("#form-section");
+
+const confirmModalDelete = document.querySelector('#confirm-modal-delete');
+const confirmNamePlant = document.getElementById('confirm-text');
 
 function creatEl(tag, class_Name, text) {
     const el = document.createElement(tag);
@@ -84,7 +86,9 @@ function createPlantCard(plant) {
     deleteBtn.type = "button";
 
     deleteBtn.addEventListener("click", () => {
-        deletePlant(plant.id);
+        confirmId = plant.id ; 
+        confirmNamePlant.textContent = 'Delete Plant ' + plant.name + '?' ;
+        openConfirmDelete();
     });
 
     editBtn.addEventListener('click', () => {
@@ -152,7 +156,14 @@ export function closeModalAddNewPlant() {
     formSection.classList.add('hidden');
 }
 
+function openConfirmDelete(){
+    confirmModalDelete.classList.remove('hidden');
+}
 
+
+export function closeConfirmDelete(){
+    confirmModalDelete.classList.add('hidden');
+}
 export function resetFormModal() {
     plantForm.reset();
 
