@@ -62,6 +62,11 @@ function createPlantCard(plant) {
     const quantityValue = creatEl("strong", "plant-quantity", plant.quantity);
     quantity.append(quantityValue);
 
+    if (plant.quantity <= 5) {
+        const crtiq = creatEl("span", "Stock-critique", " Stock critique");
+        quantity.append(crtiq);
+    }
+
     const price = document.createElement("p");
     price.className = "plant-info";
     price.textContent = "Prix : ";
@@ -87,10 +92,10 @@ function createPlantCard(plant) {
         modifyBtn.classList.remove('hidden');
         plantIdInput.value = plant.id;
         nameInput.value = plant.name;
-        scientificNameInput.value = plant.scientificName ;
-        categoryInput.value = plant.category ;
+        scientificNameInput.value = plant.scientificName;
+        categoryInput.value = plant.category;
         exposureInput.value = plant.exposure;
-        quantityInput.value = plant.quantity ;
+        quantityInput.value = plant.quantity;
         priceInput.value = plant.price;
         imageInput.value = plant.image;
         openModalAddNewPlant();
