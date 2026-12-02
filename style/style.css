@@ -115,3 +115,12 @@
 .delete-btn:hover {
     background-color: #fef2f2;
 }
+
+.Stock-critique {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}

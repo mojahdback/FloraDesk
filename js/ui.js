@@ -1,8 +1,7 @@
-import { deletePlant } from "./main.js";
+export let confirmId = null ;
 
 // Form elements
 const plantForm = document.querySelector("#plant-form");
-
 const plantIdInput = document.querySelector("#plant-id");
 const nameInput = document.querySelector("#plant-name");
 const scientificNameInput = document.querySelector("#plant-scientific-name");
@@ -17,6 +16,9 @@ const saveBtn = document.querySelector("#save-btn");
 const modifyBtn = document.querySelector('#modify-btn');
 
 const formSection = document.querySelector("#form-section");
+
+const confirmModalDelete = document.querySelector('#confirm-modal-delete');
+const confirmNamePlant = document.getElementById('confirm-text');
 
 function creatEl(tag, class_Name, text) {
     const el = document.createElement(tag);
@@ -62,6 +64,11 @@ function createPlantCard(plant) {
     const quantityValue = creatEl("strong", "plant-quantity", plant.quantity);
     quantity.append(quantityValue);
 
+    if (plant.quantity <= 5) {
+        const crtiq = creatEl("span", "Stock-critique", " Stock critique");
+        quantity.append(crtiq);
+    }
+
     const price = document.createElement("p");
     price.className = "plant-info";
     price.textContent = "Prix : ";
@@ -79,7 +86,9 @@ function createPlantCard(plant) {
     deleteBtn.type = "button";
 
     deleteBtn.addEventListener("click", () => {
-        deletePlant(plant.id);
+        confirmId = plant.id ; 
+        confirmNamePlant.textContent = 'Delete Plant ' + plant.name + '?' ;
+        openConfirmDelete();
     });
 
     editBtn.addEventListener('click', () => {
@@ -87,10 +96,10 @@ function createPlantCard(plant) {
         modifyBtn.classList.remove('hidden');
         plantIdInput.value = plant.id;
         nameInput.value = plant.name;
-        scientificNameInput.value = plant.scientificName ;
-        categoryInput.value = plant.category ;
+        scientificNameInput.value = plant.scientificName;
+        categoryInput.value = plant.category;
         exposureInput.value = plant.exposure;
-        quantityInput.value = plant.quantity ;
+        quantityInput.value = plant.quantity;
         priceInput.value = plant.price;
         imageInput.value = plant.image;
         openModalAddNewPlant();
@@ -127,6 +136,7 @@ export function renderPlants(plants) {
 
 export function getFormData() {
     return {
+        id:`plt-${Date.now()}`,
         name: nameInput.value,
         scientificName: scientificNameInput.value,
         category: categoryInput.value,
@@ -147,7 +157,14 @@ export function closeModalAddNewPlant() {
     formSection.classList.add('hidden');
 }
 
+function openConfirmDelete(){
+    confirmModalDelete.classList.remove('hidden');
+}
 
+
+export function closeConfirmDelete(){
+    confirmModalDelete.classList.add('hidden');
+}
 export function resetFormModal() {
     plantForm.reset();
 

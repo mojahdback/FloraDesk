@@ -3,13 +3,22 @@ import {
     openModalAddNewPlant,
     closeModalAddNewPlant,
     getFormData,
-    resetFormModal
+    resetFormModal,
+    closeConfirmDelete,
+    confirmId
 } from './ui.js';
+
+import { validatePlant } from './validation.js';
 let plants = [];
 const btnAddPlant = document.querySelector('#add-plant-btn');
 const saveBtn = document.querySelector("#save-btn");
 const cancelBtn = document.querySelector("#cancel-btn");
 const modifyBtn = document.querySelector('#modify-btn');
+
+const btnConfirmCancel = document.querySelector('#btn-confirm-cancel');
+const btnConfirmDelete = document.querySelector('#btn-confirm-delete');
+
+
 
 async function loadPlants() {
 
@@ -24,7 +33,6 @@ async function loadPlants() {
 
         plants = data.plants;
         renderPlants(plants);
-        // console.log(data.plants);
 
     } catch (error) {
         console.error(error);
@@ -54,6 +62,9 @@ function addNewPlant() {
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
+    if (!validatePlant(getFormData())){
+        return
+    }
     addNewPlant();
     renderPlants(plants);
     closeModalAddNewPlant();
@@ -61,11 +72,20 @@ saveBtn.addEventListener('click', (e) => {
 
 
 
-export function deletePlant(id) {
+function deletePlant(id) {
     plants = plants.filter(plant => plant.id !== id);
-
+    closeConfirmDelete();
     renderPlants(plants);
+
 }
+
+btnConfirmDelete.addEventListener('click', () => {
+    deletePlant(confirmId);
+});
+
+btnConfirmCancel.addEventListener('click', () => {
+    closeConfirmDelete();
+})
 
 function updatePlant(id, updatedData) {
 
@@ -96,6 +116,9 @@ modifyBtn.addEventListener('click', (e) => {
         price: document.querySelector("#plant-price").value,
         image: document.querySelector("#plant-image").value
 
+    }
+    if(!validatePlant(data)){
+        return ;
     }
     updatePlant(data.id, data);
     renderPlants(plants);
