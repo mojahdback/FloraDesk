@@ -5,8 +5,12 @@ import {
     getFormData,
     resetFormModal,
     closeConfirmDelete,
-    confirmId
+    confirmId,
+    renderDashboard
 } from './ui.js';
+
+import { getTotalPlants , getTotalQuantity , getTotalPrice } from "./dashboard.js";
+
 
 import { validatePlant } from './validation.js';
 let plants = [];
@@ -33,6 +37,7 @@ async function loadPlants() {
 
         plants = data.plants;
         renderPlants(plants);
+        updateDashboard();
 
     } catch (error) {
         console.error(error);
@@ -195,3 +200,12 @@ searchInput.addEventListener('input', () => {
 });
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
+
+
+function updateDashboard() {
+    const plantsCount = getTotalPlants(plants);
+    const quantity = getTotalQuantity(plants);
+    const value = getTotalPrice(plants);
+
+    renderDashboard(plantsCount, quantity, value);
+}
