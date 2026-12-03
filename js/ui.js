@@ -1,4 +1,4 @@
-export let confirmId = null ;
+export let confirmId = null;
 
 // Form elements
 const plantForm = document.querySelector("#plant-form");
@@ -86,8 +86,8 @@ function createPlantCard(plant) {
     deleteBtn.type = "button";
 
     deleteBtn.addEventListener("click", () => {
-        confirmId = plant.id ; 
-        confirmNamePlant.textContent = 'Delete Plant ' + plant.name + '?' ;
+        confirmId = plant.id;
+        confirmNamePlant.textContent = 'Delete Plant ' + plant.name + '?';
         openConfirmDelete();
     });
 
@@ -136,7 +136,7 @@ export function renderPlants(plants) {
 
 export function getFormData() {
     return {
-        id:`plt-${Date.now()}`,
+        id: `plt-${Date.now()}`,
         name: nameInput.value,
         scientificName: scientificNameInput.value,
         category: categoryInput.value,
@@ -157,12 +157,12 @@ export function closeModalAddNewPlant() {
     formSection.classList.add('hidden');
 }
 
-function openConfirmDelete(){
+function openConfirmDelete() {
     confirmModalDelete.classList.remove('hidden');
 }
 
 
-export function closeConfirmDelete(){
+export function closeConfirmDelete() {
     confirmModalDelete.classList.add('hidden');
 }
 export function resetFormModal() {
@@ -174,4 +174,15 @@ export function resetFormModal() {
     modifyBtn.classList.add("hidden");
 }
 
+const totalPlantsElement  =document.querySelector('#total-plants');
 
+const totalQuantityElement  =document.querySelector('#total-quantity');
+const totalPriceElement  =document.querySelector('#total-value');
+
+
+export function renderDashboard(totalPlants, totalQuantity, totalPrice) {
+   totalPlantsElement .textContent = totalPlants;
+   totalQuantityElement .textContent = totalQuantity;
+   totalPriceElement .textContent = totalPrice ;
+
+}
