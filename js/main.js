@@ -72,6 +72,7 @@ saveBtn.addEventListener('click', (e) => {
     }
     addNewPlant();
     renderPlants(plants);
+    updateDashboard();
     closeModalAddNewPlant();
 })
 
