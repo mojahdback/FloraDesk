@@ -1,11 +1,11 @@
-function getTotalPlants(stock){
+export function getTotalPlants(stock){
 
    return stock.length ;
 
 }
 
 
-function getTotalQuantity(stock){
+export function getTotalQuantity(stock){
     let result = stock.reduce((total , value) => {
         total += value.quantity ;
         return total ;
@@ -16,7 +16,7 @@ function getTotalQuantity(stock){
 }
 
 
-function getTotalPrice(stock){
+export function getTotalPrice(stock){
     let result = stock.reduce((total , value) => {
         total += value.price * value.quantity ;
         return total ;
