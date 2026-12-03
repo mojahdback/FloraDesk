@@ -1,5 +1,5 @@
 export let confirmId = null;
-
+import { villesMaroc } from "./cityes.js";
 // Form elements
 const plantForm = document.querySelector("#plant-form");
 const plantIdInput = document.querySelector("#plant-id");
@@ -96,12 +96,16 @@ function createPlantCard(plant) {
         modifyBtn.classList.remove('hidden');
         plantIdInput.value = plant.id;
         nameInput.value = plant.name;
+        nameInput.disabled = true;
         scientificNameInput.value = plant.scientificName;
+        scientificNameInput.disabled = true ;
         categoryInput.value = plant.category;
         exposureInput.value = plant.exposure;
+        exposureInput.disabled = true ;
         quantityInput.value = plant.quantity;
         priceInput.value = plant.price;
         imageInput.value = plant.image;
+        imageInput.disabled= true ;
         openModalAddNewPlant();
 
     })
@@ -186,3 +190,27 @@ export function renderDashboard(totalPlants, totalQuantity, totalPrice) {
    totalPriceElement .textContent = totalPrice ;
 
 }
+
+const cityName = document.querySelector('#weather-city');
+const btnWeather = document.querySelector('#weather-btn');
+const weatherTemp = document.querySelector('#weather-temp');
+const weatherWind = document.querySelector('#weather-wind');
+const weatherPrecip = document.querySelector('#weather-precip');
+const weatherAdvice = document.querySelector('#weather-advice');
+
+
+function renderCities(){
+    villesMaroc.forEach(ville => {
+        const opt = document.createElement('option');
+        opt.textContent = ville.name ; 
+        opt.value = ville.id ;
+        cityName.append(opt);
+
+    })
+
+}
+
+renderCities();
+
+
+
