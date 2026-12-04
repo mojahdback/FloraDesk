@@ -98,14 +98,14 @@ function createPlantCard(plant) {
         nameInput.value = plant.name;
         nameInput.disabled = true;
         scientificNameInput.value = plant.scientificName;
-        scientificNameInput.disabled = true ;
+        scientificNameInput.disabled = true;
         categoryInput.value = plant.category;
         exposureInput.value = plant.exposure;
-        exposureInput.disabled = true ;
+        exposureInput.disabled = true;
         quantityInput.value = plant.quantity;
         priceInput.value = plant.price;
         imageInput.value = plant.image;
-        imageInput.disabled= true ;
+        imageInput.disabled = true;
         openModalAddNewPlant();
 
     })
@@ -178,38 +178,45 @@ export function resetFormModal() {
     modifyBtn.classList.add("hidden");
 }
 
-const totalPlantsElement  =document.querySelector('#total-plants');
+const totalPlantsElement = document.querySelector('#total-plants');
 
-const totalQuantityElement  =document.querySelector('#total-quantity');
-const totalPriceElement  =document.querySelector('#total-value');
+const totalQuantityElement = document.querySelector('#total-quantity');
+const totalPriceElement = document.querySelector('#total-value');
 
 
 export function renderDashboard(totalPlants, totalQuantity, totalPrice) {
-   totalPlantsElement .textContent = totalPlants;
-   totalQuantityElement .textContent = totalQuantity;
-   totalPriceElement .textContent = totalPrice ;
+    totalPlantsElement.textContent = totalPlants;
+    totalQuantityElement.textContent = totalQuantity;
+    totalPriceElement.textContent = totalPrice;
 
 }
 
 const cityName = document.querySelector('#weather-city');
-const btnWeather = document.querySelector('#weather-btn');
 const weatherTemp = document.querySelector('#weather-temp');
 const weatherWind = document.querySelector('#weather-wind');
 const weatherPrecip = document.querySelector('#weather-precip');
 const weatherAdvice = document.querySelector('#weather-advice');
 
 
-function renderCities(){
+function renderCities() {
     villesMaroc.forEach(ville => {
         const opt = document.createElement('option');
-        opt.textContent = ville.name ; 
-        opt.value = ville.id ;
+        opt.textContent = ville.name;
+        opt.value = ville.id;
         cityName.append(opt);
-
     })
 
 }
 
+export function renderWeather(data) {
+    const temperature = data.current.temperature_2m;
+    const windSpeed = data.current.wind_speed_10m;
+    const precipitation = data.current.precipitation;
+    weatherTemp.textContent = temperature;
+    weatherWind.textContent = windSpeed;
+    weatherPrecip.textContent = precipitation;
+
+}
 renderCities();
 
 
