@@ -225,32 +225,33 @@ btnWeather.addEventListener('click', async () => {
     if (citySelect.value === 'void') {
         weatherError.textContent = 'Veuillez choisir une ville.';
         weatherError.classList.remove('hidden');
+        weatherInfo.classList.add('hidden');
+
         return;
     }
     else {
         weatherError.textContent = '';
         weatherError.classList.add('hidden');
     }
-    weatherInfo.classList.add('hidden');
     try {
         loading.classList.remove('hidden');
-        btnWeather.disabled = true ;
+        btnWeather.disabled = true;
         btnText.classList.add('hidden');
         let city = villesMaroc.find(ville => ville.id === Number(citySelect.value));
         let info = await getWeather(city.latitude, city.longitude);
-        
+
         renderWeather(info);
         renderAdvice(info);
         weatherInfo.classList.remove('hidden');
 
     } catch (error) {
-        weatherError.textContent = error.message ;
-        weatherError.classList.remove('hidden'); 
+        weatherError.textContent = error.message;
+        weatherError.classList.remove('hidden');
 
     }
     finally {
         loading.classList.add('hidden');
-        btnWeather.disabled = false ;
+        btnWeather.disabled = false;
         btnText.classList.remove('hidden');
     }
 

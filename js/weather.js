@@ -10,7 +10,7 @@ export async function getWeather(latitude , longitude) {
         });
         const response = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
         if (!response.ok) {
-            throw new Error('il y un problem sur chergment');
+            throw new Error('Erreur lors du chargement des données météo.');
 
         }
 
