@@ -105,7 +105,7 @@ modifyBtn.addEventListener('click', (e) => {
 const searchInput = document.querySelector('#search-input');
 const categoryFilter = document.querySelector('#category-filter');
 const sortSelect = document.querySelector('#sort-select');
-
+const emptyState = document.querySelector('#empty-state');
 
 function filters() {
 
@@ -150,6 +150,10 @@ function filters() {
         default: renderPlants(plants);
             break;
 
+    }
+
+    if(result.length === 0){
+        emptyState.classList.remove('hidden');
     }
 
 
