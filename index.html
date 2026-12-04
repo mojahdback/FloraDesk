@@ -69,11 +69,12 @@
             <label for="weather-city" class="block text-sm font-medium mb-1"
               >Ville</label
             >
-            <select id="weather-city"  class="w-full border border-gray-300 rounded-lg px-3 py-2
-            focus:outline-none focus:ring-2 focus:ring-green-500">
-              <option value="">Choisir une ville</option>
+            <select
+              id="weather-city"
+              class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500"
+            >
+              <option value="void">Choisir une ville</option>
             </select>
-           
           </div>
           <button
             id="weather-btn"
@@ -83,19 +84,23 @@
             Voir la météo
           </button>
         </div>
+        <p
+          id="error-message"
+          class="hidden mt-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-600"
+        ></p>
 
         <div id="weather-info">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
             <div class="bg-green-50 rounded-lg p-3">
               <p class="text-sm text-gray-500">Température</p>
               <p class="text-xl font-bold">
-                <span id="weather-temp">22</span> °C
+                <span id="weather-temp">0</span> °C
               </p>
             </div>
             <div class="bg-green-50 rounded-lg p-3">
               <p class="text-sm text-gray-500">Vent</p>
               <p class="text-xl font-bold">
-                <span id="weather-wind">15</span> km/h
+                <span id="weather-wind">0</span> km/h
               </p>
             </div>
             <div class="bg-green-50 rounded-lg p-3">
