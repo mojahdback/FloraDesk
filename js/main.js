@@ -6,10 +6,13 @@ import {
     resetFormModal,
     closeConfirmDelete,
     confirmId,
-    renderDashboard
+    renderDashboard,
+    renderWeather
 } from './ui.js';
 
-import { getTotalPlants , getTotalQuantity , getTotalPrice } from "./dashboard.js";
+import { villesMaroc } from './cityes.js';
+import { getWeather } from './weather.js';
+import { getTotalPlants, getTotalQuantity, getTotalPrice } from "./dashboard.js";
 
 
 import { validatePlant } from './validation.js';
@@ -67,7 +70,7 @@ function addNewPlant() {
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!validatePlant(getFormData())){
+    if (!validatePlant(getFormData())) {
         return
     }
     addNewPlant();
@@ -122,9 +125,6 @@ modifyBtn.addEventListener('click', (e) => {
         price: document.querySelector("#plant-price").value,
         image: document.querySelector("#plant-image").value
 
-    }
-    if(!validatePlant(data)){
-        return ;
     }
     updatePlant(data.id, data);
     renderPlants(plants);
@@ -186,18 +186,18 @@ function filters() {
 
 
 }
-let timer ;
-function debounce(callback , dely){
+let timer;
+function debounce(callback, dely) {
     clearTimeout(timer);
 
-    timer = setTimeout(()=> {
-        callback() ;
-    },dely);
+    timer = setTimeout(() => {
+        callback();
+    }, dely);
 
 }
 
 searchInput.addEventListener('input', () => {
-    debounce(filters , 2000);
+    debounce(filters, 2000);
 });
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
@@ -210,3 +210,25 @@ function updateDashboard() {
 
     renderDashboard(plantsCount, quantity, value);
 }
+
+const citySelect = document.querySelector('#weather-city');
+const btnWeather = document.querySelector('#weather-btn');
+const weatherError = document.querySelector('#error-message');
+
+
+btnWeather.addEventListener('click', async () => {
+    if (citySelect.value === 'void') {
+        weatherError.textContent = 'Veuillez choisir une ville.';
+        weatherError.classList.remove('hidden');
+        return;
+    }
+    else {
+        weatherError.textContent = '';
+        weatherError.classList.add('hidden');
+    }
+    let city = villesMaroc.find(ville => ville.id === Number(citySelect.value));
+    let info = await getWeather(city.latitude, city.longitude);
+
+    renderWeather(info)
+
+})
