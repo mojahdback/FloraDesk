@@ -215,6 +215,10 @@ function updateDashboard() {
 const citySelect = document.querySelector('#weather-city');
 const btnWeather = document.querySelector('#weather-btn');
 const weatherError = document.querySelector('#error-message');
+const loading = document.querySelector('#loader');
+const btnText = document.querySelector('#btn-text');
+const weatherInfo = document.querySelector('#weather-info');
+
 
 
 btnWeather.addEventListener('click', async () => {
@@ -227,12 +231,28 @@ btnWeather.addEventListener('click', async () => {
         weatherError.textContent = '';
         weatherError.classList.add('hidden');
     }
-    let city = villesMaroc.find(ville => ville.id === Number(citySelect.value));
-    let info = await getWeather(city.latitude, city.longitude);
+    weatherInfo.classList.add('hidden');
+    try {
+        loading.classList.remove('hidden');
+        btnWeather.disabled = true ;
+        btnText.classList.add('hidden');
+        let city = villesMaroc.find(ville => ville.id === Number(citySelect.value));
+        let info = await getWeather(city.latitude, city.longitude);
+        
+        renderWeather(info);
+        renderAdvice(info);
+        weatherInfo.classList.remove('hidden');
 
-    renderWeather(info);
-    renderAdvice(info);
-    console.log(info.daily.precipitation_probability_max[0])
+    } catch (error) {
+        weatherError.textContent = error.message ;
+        weatherError.classList.remove('hidden'); 
+
+    }
+    finally {
+        loading.classList.add('hidden');
+        btnWeather.disabled = false ;
+        btnText.classList.remove('hidden');
+    }
 
 
 })

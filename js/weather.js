@@ -1,7 +1,5 @@
 export async function getWeather(latitude , longitude) {
 
-    try {
-
         const params = new URLSearchParams({
             latitude,
             longitude,
@@ -20,9 +18,5 @@ export async function getWeather(latitude , longitude) {
 
         return data;
 
-    } catch (error) {
-        console.log(error);
-
-    }
 
 }
