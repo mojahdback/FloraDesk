@@ -7,7 +7,8 @@ import {
     closeConfirmDelete,
     confirmId,
     renderDashboard,
-    renderWeather
+    renderWeather,
+    renderAdvice
 } from './ui.js';
 
 import { villesMaroc } from './cityes.js';
@@ -229,6 +230,9 @@ btnWeather.addEventListener('click', async () => {
     let city = villesMaroc.find(ville => ville.id === Number(citySelect.value));
     let info = await getWeather(city.latitude, city.longitude);
 
-    renderWeather(info)
+    renderWeather(info);
+    renderAdvice(info);
+    console.log(info.daily.precipitation_probability_max[0])
+
 
 })

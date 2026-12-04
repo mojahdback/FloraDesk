@@ -217,6 +217,22 @@ export function renderWeather(data) {
     weatherPrecip.textContent = precipitation;
 
 }
+
+export function renderAdvice(data) {
+
+    const temperature = data.current.temperature_2m;
+    const precipitationProbability = data.daily.precipitation_probability_max[0];
+    if (precipitationProbability >= 70) {
+        weatherAdvice.textContent = "Risque de pluie : réduire l'arrosage extérieur."
+    }
+    else if(temperature >= 35){
+        weatherAdvice.textContent = "Forte chaleur : surveiller l'hydratation des cultures."
+    }
+    else{
+        weatherAdvice.textContent = "Conditions météo modérées pour les cultures."
+    }
+
+}
 renderCities();
 
 
