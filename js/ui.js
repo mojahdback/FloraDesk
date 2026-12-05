@@ -53,7 +53,7 @@ function createPlantCard(plant) {
     tags.className = "plant-tags";
 
     const category = creatEl("span", "plant-category", plant.category);
-    const exposure = creatEl("span", "plant-exposure", plant.exposure);
+    const exposure = creatEl("span", "plant-exposure", plant.exposition);
 
     tags.append(category, exposure);
 
@@ -92,21 +92,22 @@ function createPlantCard(plant) {
     });
 
     editBtn.addEventListener('click', () => {
+        openModalAddNewPlant();
         saveBtn.classList.add('hidden');
         modifyBtn.classList.remove('hidden');
         plantIdInput.value = plant.id;
         nameInput.value = plant.name;
-        nameInput.disabled = true;
+        nameInput.disabled = true ;
         scientificNameInput.value = plant.scientificName;
-        scientificNameInput.disabled = true;
+        scientificNameInput.disabled = true ;
         categoryInput.value = plant.category;
-        exposureInput.value = plant.exposure;
-        exposureInput.disabled = true;
+        exposureInput.value = plant.exposition;
+        exposureInput.disabled =true ;
         quantityInput.value = plant.quantity;
         priceInput.value = plant.price;
         imageInput.value = plant.image;
-        imageInput.disabled = true;
-        openModalAddNewPlant();
+        imageInput.disabled = true ;
+      
 
     })
 
@@ -144,7 +145,7 @@ export function getFormData() {
         name: nameInput.value,
         scientificName: scientificNameInput.value,
         category: categoryInput.value,
-        exposure: exposureInput.value,
+        exposition: exposureInput.value,
         quantity: quantityInput.value,
         price: priceInput.value,
         image: imageInput.value
@@ -154,6 +155,11 @@ export function getFormData() {
 
 export function openModalAddNewPlant() {
     formSection.classList.remove('hidden');
+    nameInput.disabled = false ;
+    scientificNameInput.disabled = false ;
+    exposureInput.disabled = false ;
+    imageInput.disabled = false ;
+
 }
 
 
