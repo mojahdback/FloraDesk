@@ -9,7 +9,7 @@ import {
     renderDashboard
 } from './ui.js';
 
-import { getTotalPlants , getTotalQuantity , getTotalPrice } from "./dashboard.js";
+import { getTotalPlants, getTotalQuantity, getTotalPrice } from "./dashboard.js";
 
 
 import { validatePlant } from './validation.js';
@@ -62,12 +62,12 @@ cancelBtn.addEventListener('click', () => {
 
 
 function addNewPlant() {
-    plants.push(getFormData());
+    plants.unshift(getFormData());
 }
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!validatePlant(getFormData())){
+    if (!validatePlant(getFormData())) {
         return
     }
     addNewPlant();
@@ -82,11 +82,13 @@ function deletePlant(id) {
     plants = plants.filter(plant => plant.id !== id);
     closeConfirmDelete();
     renderPlants(plants);
+    updateDashboard();
 
 }
 
 btnConfirmDelete.addEventListener('click', () => {
     deletePlant(confirmId);
+
 });
 
 btnConfirmCancel.addEventListener('click', () => {
@@ -117,17 +119,18 @@ modifyBtn.addEventListener('click', (e) => {
         name: document.querySelector("#plant-name").value,
         scientificName: document.querySelector("#plant-scientific-name").value,
         category: document.querySelector("#plant-category").value,
-        exposure: document.querySelector("#plant-exposure").value,
+        exposition: document.querySelector("#plant-exposure").value,
         quantity: document.querySelector("#plant-quantity").value,
         price: document.querySelector("#plant-price").value,
         image: document.querySelector("#plant-image").value
 
     }
-    if(!validatePlant(data)){
-        return ;
+     if (!validatePlant(data)) {
+        return
     }
     updatePlant(data.id, data);
     renderPlants(plants);
+    updateDashboard();
     closeModalAddNewPlant();
 })
 
@@ -186,18 +189,18 @@ function filters() {
 
 
 }
-let timer ;
-function debounce(callback , dely){
+let timer;
+function debounce(callback, dely) {
     clearTimeout(timer);
 
-    timer = setTimeout(()=> {
-        callback() ;
-    },dely);
+    timer = setTimeout(() => {
+        callback();
+    }, dely);
 
 }
 
 searchInput.addEventListener('input', () => {
-    debounce(filters , 2000);
+    debounce(filters, 2000);
 });
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
