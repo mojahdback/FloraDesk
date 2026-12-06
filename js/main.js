@@ -57,12 +57,15 @@ cancelBtn.addEventListener('click', () => {
 
 
 function addNewPlant() {
-    plants.push(getFormData());
+    const data = getFormData();
+    data.quantity = Number(data.quantity);
+    data.price = Number(data.price);
+    plants.unshift(data);
 }
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
-    if (!validatePlant(getFormData())){
+    if (!validatePlant(getFormData())) {
         return
     }
     addNewPlant();
@@ -96,7 +99,7 @@ function updatePlant(id, updatedData) {
     plants[index].name = updatedData.name;
     plants[index].scientificName = updatedData.scientificName;
     plants[index].category = updatedData.category;
-    plants[index].exposure = updatedData.exposure;
+    plants[index].exposition = updatedData.exposition;
     plants[index].quantity = Number(updatedData.quantity);
     plants[index].price = Number(updatedData.price);
     plants[index].image = updatedData.image;
@@ -117,8 +120,8 @@ modifyBtn.addEventListener('click', (e) => {
         image: document.querySelector("#plant-image").value
 
     }
-    if(!validatePlant(data)){
-        return ;
+    if (!validatePlant(data)) {
+        return;
     }
     updatePlant(data.id, data);
     renderPlants(plants);
