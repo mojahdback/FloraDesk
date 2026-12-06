@@ -50,12 +50,12 @@ cancelBtn.addEventListener('click', () => {
 
 function addNewPlant() {
     plants.push(getFormData());
+     filters();
 }
 
 saveBtn.addEventListener('click', (e) => {
     e.preventDefault();
     addNewPlant();
-    renderPlants(plants);
     closeModalAddNewPlant();
 })
 
@@ -64,7 +64,7 @@ saveBtn.addEventListener('click', (e) => {
 export function deletePlant(id) {
     plants = plants.filter(plant => plant.id !== id);
 
-    renderPlants(plants);
+     filters();
 }
 
 function updatePlant(id, updatedData) {
@@ -76,12 +76,12 @@ function updatePlant(id, updatedData) {
     plants[index].name = updatedData.name;
     plants[index].scientificName = updatedData.scientificName;
     plants[index].category = updatedData.category;
-    plants[index].exposure = updatedData.exposure;
+    plants[index].exposition = updatedData.exposition;
     plants[index].quantity = Number(updatedData.quantity);
     plants[index].price = Number(updatedData.price);
     plants[index].image = updatedData.image;
 
-    renderPlants(plants);
+     filters();
 }
 
 modifyBtn.addEventListener('click', (e) => {
@@ -98,7 +98,6 @@ modifyBtn.addEventListener('click', (e) => {
 
     }
     updatePlant(data.id, data);
-    renderPlants(plants);
     closeModalAddNewPlant();
 })
 
@@ -147,13 +146,14 @@ function filters() {
         case "quantity-desc":
             result.sort((a, b) => b.quantity - a.quantity);
             break;
-        default: renderPlants(plants);
-            break;
+       
 
     }
 
-    if(result.length === 0){
+    if (result.length === 0) {
         emptyState.classList.remove('hidden');
+    } else {
+        emptyState.classList.add('hidden');
     }
 
 
@@ -161,18 +161,18 @@ function filters() {
 
 
 }
-let timer ;
-function debounce(callback , dely){
+let timer;
+function debounce(callback, dely) {
     clearTimeout(timer);
 
-    timer = setTimeout(()=> {
-        callback() ;
-    },dely);
+    timer = setTimeout(() => {
+        callback();
+    }, dely);
 
 }
 
 searchInput.addEventListener('input', () => {
-    debounce(filters , 2000);
+    debounce(filters, 300);
 });
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
