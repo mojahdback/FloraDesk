@@ -14,7 +14,7 @@ import {
 import { villesMaroc } from './cityes.js';
 import { getWeather } from './weather.js';
 import { getTotalPlants, getTotalQuantity, getTotalPrice } from "./dashboard.js";
-
+import { savePlants, getSavedPlants } from './store.js';
 
 import { validatePlant } from './validation.js';
 let plants = [];
@@ -34,14 +34,23 @@ async function loadPlants() {
     loadingState.classList.remove('hidden');
     errorState.classList.add('hidden');
     try {
-        const response = await fetch('./data/plants.json');
-        if (!response.ok) {
-            throw new Error("Erreur lors du chargement")
+        const saved = getSavedPlants();
+        if (saved) {
+            plants = saved;
+        }
+        else {
+            const response = await fetch('./data/plants.json');
+            if (!response.ok) {
+                throw new Error("Erreur lors du chargement")
+            }
+
+            const data = await response.json();
+
+            plants = data.plants;
+            savePlants(plants);
+
         }
 
-        const data = await response.json();
-
-        plants = data.plants;
         renderPlants(plants);
         updateDashboard();
 
@@ -53,9 +62,6 @@ async function loadPlants() {
     }
 
 }
-
-
-loadPlants();
 
 
 btnAddPlant.addEventListener('click', () => {
@@ -76,6 +82,7 @@ function addNewPlant() {
     data.quantity = Number(data.quantity);
     data.price = Number(data.price);
     plants.unshift(data);
+    savePlants(plants);
     filters();
 }
 
@@ -94,6 +101,7 @@ saveBtn.addEventListener('click', (e) => {
 function deletePlant(id) {
     plants = plants.filter(plant => plant.id !== id);
     closeConfirmDelete();
+    savePlants(plants);
     filters();
     updateDashboard();
 
@@ -121,7 +129,7 @@ function updatePlant(id, updatedData) {
     plants[index].quantity = Number(updatedData.quantity);
     plants[index].price = Number(updatedData.price);
     plants[index].image = updatedData.image;
-
+    savePlants(plants);
     filters();
 }
 
@@ -276,3 +284,5 @@ btnWeather.addEventListener('click', async () => {
 
 
 })
+
+loadPlants();
