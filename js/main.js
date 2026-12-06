@@ -26,16 +26,12 @@ const modifyBtn = document.querySelector('#modify-btn');
 const btnConfirmCancel = document.querySelector('#btn-confirm-cancel');
 const btnConfirmDelete = document.querySelector('#btn-confirm-delete');
 
-const loadingState = document.querySelector('#loadingState');
-const errorState = document.querySelector('#errorState');
-
 
 
 async function loadPlants() {
 
-    loadingState.classList.remove('hidden');
-    errorState.classList.add('hidden');
     try {
+
         const response = await fetch('./data/plants.json');
         if (!response.ok) {
             throw new Error("Erreur lors du chargement")
@@ -48,10 +44,7 @@ async function loadPlants() {
         updateDashboard();
 
     } catch (error) {
-        errorState.classList.remove('hidden');
-    }
-    finally {
-        loadingState.classList.add('hidden');
+        console.error(error);
     }
 
 }
