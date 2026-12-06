@@ -70,6 +70,7 @@ function addNewPlant() {
     data.quantity = Number(data.quantity);
     data.price = Number(data.price);
     plants.unshift(data);
+    filters();
 }
 
 saveBtn.addEventListener('click', (e) => {
@@ -78,7 +79,6 @@ saveBtn.addEventListener('click', (e) => {
         return
     }
     addNewPlant();
-    renderPlants(plants);
     updateDashboard();
     closeModalAddNewPlant();
 })
@@ -88,7 +88,7 @@ saveBtn.addEventListener('click', (e) => {
 function deletePlant(id) {
     plants = plants.filter(plant => plant.id !== id);
     closeConfirmDelete();
-    renderPlants(plants);
+    filters();
     updateDashboard();
 
 }
@@ -116,7 +116,7 @@ function updatePlant(id, updatedData) {
     plants[index].price = Number(updatedData.price);
     plants[index].image = updatedData.image;
 
-    renderPlants(plants);
+    filters();
 }
 
 modifyBtn.addEventListener('click', (e) => {
@@ -132,11 +132,10 @@ modifyBtn.addEventListener('click', (e) => {
         image: document.querySelector("#plant-image").value
 
     }
-     if (!validatePlant(data)) {
+    if (!validatePlant(data)) {
         return
     }
     updatePlant(data.id, data);
-    renderPlants(plants);
     updateDashboard();
     closeModalAddNewPlant();
 })
@@ -186,13 +185,14 @@ function filters() {
         case "quantity-desc":
             result.sort((a, b) => b.quantity - a.quantity);
             break;
-        default: renderPlants(plants);
-            break;
+
 
     }
 
-    if(result.length === 0){
+    if (result.length === 0) {
         emptyState.classList.remove('hidden');
+    } else {
+        emptyState.classList.add('hidden');
     }
 
 
@@ -211,7 +211,7 @@ function debounce(callback, dely) {
 }
 
 searchInput.addEventListener('input', () => {
-    debounce(filters, 2000);
+    debounce(filters, 300);
 });
 categoryFilter.addEventListener('change', filters);
 sortSelect.addEventListener('change', filters);
